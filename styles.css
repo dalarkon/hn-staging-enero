@@ -1,0 +1,155 @@
+/* Huasteca Network · staging enero 2027 · manual §Color y tipografía */
+@font-face{
+  font-family:"Space Grotesk";
+  src:url("fonts/SpaceGrotesk.ttf") format("truetype-variations");
+  font-weight:300 700;font-display:swap;
+}
+:root{
+  --ink:#1A2332; --navy:#1D4A6E; --azul:#2B6CB0; --teal:#1A9EAD;
+  --cian:#22D3EE; --cloud:#F2F4F7; --superficie:#E2E7EE; --gris:#5A6B7C;
+  --grad:linear-gradient(145deg,#1A9EAD 0%,#2B6CB0 52%,#1D4A6E 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{font-family:"Space Grotesk",system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.5}
+img{max-width:100%;display:block}
+a{color:var(--navy)}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--superficie)}
+.top-in{max-width:1060px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lockup{display:flex;align-items:center;gap:12px;text-decoration:none}
+.h-badge{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.h-badge span{font-weight:700;font-size:26px;color:#fff}
+.wordmark{font-size:15px;font-weight:500;letter-spacing:.16em;color:var(--teal);text-transform:uppercase;line-height:1.1}
+.wordmark b{display:block;font-weight:700;letter-spacing:.02em;color:var(--ink);text-transform:none;font-size:17px}
+.menu{display:flex;gap:6px;align-items:center}
+.menu a{font-size:15px;font-weight:500;color:var(--gris);text-decoration:none;padding:8px 12px;border-radius:999px}
+.menu a:hover{color:var(--ink);background:var(--cloud)}
+.menu a.actual{color:var(--ink);background:var(--cloud)}
+@media(max-width:560px){.menu a{padding:8px 10px;font-size:14px}}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(180deg,#fff 0%,var(--cloud) 100%);border-bottom:1px solid var(--superficie)}
+.hero-in{max-width:1060px;margin:0 auto;padding:48px 20px 40px}
+.kicker{font-size:13px;font-weight:500;letter-spacing:.28em;color:var(--teal);text-transform:uppercase}
+h1{margin-top:14px;font-size:clamp(34px,8.5vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.015em}
+h1 .azul{color:var(--azul)}
+h2{font-size:clamp(24px,5.5vw,32px);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.sub{margin-top:16px;font-size:clamp(17px,4vw,20px);color:var(--gris);max-width:640px}
+.cta-row{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px;border-radius:999px;padding:14px 22px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(43,108,176,.35)}
+.btn-wa:hover{box-shadow:0 8px 22px rgba(43,108,176,.45)}
+.btn-fantasma{background:#fff;color:var(--ink);border:1.5px solid var(--superficie)}
+.btn-fantasma:hover{border-color:var(--navy)}
+.mini-nota{margin-top:10px;font-size:13.5px;color:var(--gris)}
+
+/* ---------- secciones ---------- */
+.sec{max-width:1060px;margin:0 auto;padding:44px 20px 8px}
+.sec-kicker{font-size:12.5px;font-weight:500;letter-spacing:.26em;color:var(--teal);text-transform:uppercase}
+.sec > h2{margin-top:8px}
+
+/* bloques 1-2-3 (heredados de la portada A) */
+.bloques{margin-top:24px;display:grid;gap:18px}
+@media(min-width:760px){.bloques{grid-template-columns:repeat(3,1fr)}}
+.bloque{border:1.5px solid var(--superficie);border-radius:20px;padding:20px;background:#fff}
+.bloque .num{width:40px;height:40px;border-radius:12px;background:var(--cloud);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;color:var(--navy)}
+.bloque h3{margin-top:12px;font-size:13px;font-weight:500;letter-spacing:.22em;color:var(--teal);text-transform:uppercase}
+.bloque p.forte{margin-top:8px;font-size:18px;line-height:1.3;font-weight:700}
+.bloque .mini{margin-top:8px;font-size:15px;color:var(--gris)}
+
+/* pasos */
+.pasos{margin-top:24px;display:grid;gap:14px;counter-reset:paso}
+@media(min-width:760px){.pasos{grid-template-columns:repeat(2,1fr)}}
+.paso{border:1.5px solid var(--superficie);border-radius:18px;padding:18px 20px;display:flex;gap:14px;background:#fff}
+.paso::before{counter-increment:paso;content:counter(paso);flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.paso h3{font-size:17px;font-weight:700}
+.paso p{margin-top:4px;font-size:15px;color:var(--gris)}
+
+/* tarjetas de servicios */
+.cards{margin-top:24px;display:grid;gap:16px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{border:1.5px solid var(--superficie);border-radius:20px;padding:22px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:19px;font-weight:700}
+.card p{font-size:15.5px;color:var(--gris)}
+.precio{font-size:22px;font-weight:700;color:var(--navy)}
+.precio small{font-size:13.5px;font-weight:400;color:var(--gris)}
+.tag{align-self:flex-start;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--cloud);border-radius:999px;padding:5px 12px}
+.card .a-servicios{margin-top:auto;font-size:14.5px;font-weight:700;color:var(--azul);text-decoration:none}
+.card .a-servicios:hover{text-decoration:underline}
+
+/* tabla de servicios */
+.tabla-wrap{margin-top:24px;border:1.5px solid var(--superficie);border-radius:20px;overflow:hidden}
+.tabla{width:100%;border-collapse:collapse;font-size:15px}
+.tabla th{background:var(--cloud);text-align:left;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);padding:12px 16px}
+.tabla td{padding:14px 16px;border-top:1px solid var(--superficie);vertical-align:top}
+.tabla td:first-child{font-weight:700}
+.tabla .precio{white-space:nowrap;font-size:16.5px}
+.tabla td .d{display:block;margin-top:2px;font-size:13.5px;color:var(--gris);font-weight:400}
+.tabla .rec{white-space:nowrap;font-size:14px;color:var(--gris)}
+
+/* nota legal / notas */
+.nota{margin-top:18px;background:var(--cloud);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--gris)}
+.nota b{color:var(--ink)}
+.nota a{color:var(--navy)}
+
+/* banda CTA ink */
+.banda{margin:44px auto 0;max-width:1060px;padding:0 20px}
+.banda-in{background:var(--ink);border-radius:24px;padding:26px 26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;position:relative;overflow:hidden}
+.banda-in::after{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-220px;background:radial-gradient(closest-side,rgba(34,211,238,.28),transparent);pointer-events:none}
+.banda h2{position:relative;color:#fff;font-size:clamp(20px,5vw,26px);line-height:1.25}
+.banda p{position:relative;margin-top:6px;color:#B9CBDC;font-size:15px;max-width:520px}
+.banda .btn{position:relative;background:#fff;color:var(--ink)}
+.banda .btn:hover{background:var(--cloud)}
+
+/* chip prueba */
+.chip-prueba{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);background:var(--cloud);border:1.5px solid var(--superficie);border-radius:999px;padding:8px 16px}
+.aviso-prueba{margin-top:14px;font-size:15px;color:var(--gris);max-width:640px}
+.aviso-prueba b{color:var(--ink)}
+
+/* ---------- contacto ---------- */
+.contacto-grid{margin-top:24px;display:grid;gap:16px}
+@media(min-width:760px){.contacto-grid{grid-template-columns:repeat(3,1fr)}}
+.c-card{border:1.5px solid var(--superficie);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.c-card .ico{width:42px;height:42px;border-radius:12px;background:var(--cloud);display:flex;align-items:center;justify-content:center}
+.c-card h3{font-size:18px;font-weight:700}
+.c-card .valor{font-size:16px;font-weight:700;color:var(--navy);text-decoration:none}
+.c-card .valor:hover{text-decoration:underline}
+.c-card p{font-size:14.5px;color:var(--gris)}
+.c-card .btn{margin-top:auto;justify-content:center}
+
+/* formulario */
+.form-wrap{margin-top:24px;border:1.5px solid var(--superficie);border-radius:24px;padding:26px 22px;background:#fff;max-width:640px}
+.form-wrap h3{font-size:20px;font-weight:700}
+.form-wrap .sub-form{margin-top:4px;font-size:14.5px;color:var(--gris)}
+.campo{margin-top:18px}
+.campo label{display:block;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin-bottom:6px}
+.campo input,.campo select,.campo textarea{width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--superficie);border-radius:12px;padding:13px 14px;outline:none;transition:border-color .15s}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--azul)}
+.campo textarea{min-height:110px;resize:vertical}
+.fila{display:grid;gap:0}
+@media(min-width:560px){.fila{grid-template-columns:1fr 1fr;gap:14px}}
+.form-wrap .btn{margin-top:20px;width:100%;justify-content:center;border:0;cursor:pointer;font-family:inherit}
+.form-estado{margin-top:14px;font-size:15px;font-weight:500;display:none;padding:12px 14px;border-radius:12px}
+.form-estado.ok{display:block;background:#EAF6EF;color:#1B6B3A;border:1px solid #BFE3CC}
+.form-estado.error{display:block;background:#FDF0EF;color:#8A2B24;border:1px solid #EFC7C2}
+.privacidad{margin-top:10px;font-size:13px;color:var(--gris)}
+
+/* ---------- footer ---------- */
+footer{margin-top:56px;background:var(--ink);color:#B9CBDC}
+.foot-in{max-width:1060px;margin:0 auto;padding:36px 20px 28px;display:grid;gap:20px}
+@media(min-width:760px){.foot-in{grid-template-columns:1.4fr 1fr 1fr}}
+.foot-in h4{color:#fff;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.foot-in p,.foot-in a{font-size:14.5px;color:#B9CBDC;text-decoration:none}
+.foot-in a:hover{color:#fff;text-decoration:underline}
+.foot-lockup{display:flex;align-items:center;gap:12px}
+.foot-lockup .h-badge{width:40px;height:40px;border-radius:11px}
+.foot-lockup .wordmark b{color:#fff}
+.foot-base{border-top:1px solid rgba(255,255,255,.12);padding:16px 20px 22px;max-width:1060px;margin:0 auto;font-size:12.5px;color:#7E93A8}
+.foot-base a{color:#B9CBDC;text-decoration:none}
+
+/* accesibilidad */
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
