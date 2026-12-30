@@ -74,7 +74,7 @@
     <div class="form-wrap">
       <h3>Escríbenos</h3>
       <p class="sub-form">Nos llega por correo y te respondemos en horario de oficina.</p>
-      <form id="form-contacto" action="https://formspree.io/f/xprueba-contacto-hn" method="POST">
+      <form id="form-contacto" action="mailto:contacto@huastecanetwork.com" method="POST" enctype="text/plain">
         <input type="hidden" name="_subject" value="Contacto web staging · Huasteca Network">
         <div class="fila">
           <div class="campo">
@@ -108,7 +108,7 @@
           <textarea id="f-msj" name="mensaje" placeholder="Tu negocio, qué problema tienes y cuándo quieres empezar."></textarea>
         </div>
         <button class="btn btn-wa" type="submit">Enviar mensaje</button>
-        <p class="form-estado" id="form-estado" role="status"></p>
+        <p class="form-estado ok" id="form-estado" hidden>Se abrió tu correo con el mensaje listo: revisalo y envíalo. Si no tienes correo configurado en este equipo, escríbenos por WhatsApp.</p>
         <p class="privacidad">Tus datos solo se usan para responderte. Nada de spam.</p>
       </form>
     </div>
@@ -150,37 +150,22 @@
 </footer>
 
 <script>
-// Envío AJAX a Formspree; si el endpoint de prueba no responde, cae a correo.
+// Formulario de prueba: mailto nativo con los datos prellenados (funciona en cualquier celular sin servicio externo).
 var form = document.getElementById('form-contacto');
 var estado = document.getElementById('form-estado');
-form.addEventListener('submit', async function (e) {
+form.addEventListener('submit', function (e) {
   e.preventDefault();
-  estado.className = 'form-estado';
-  estado.textContent = 'Enviando…';
   var datos = new FormData(form);
-  try {
-    var r = await fetch(form.action, { method: 'POST', body: datos, headers: { Accept: 'application/json' } });
-    if (r.ok) {
-      estado.className = 'form-estado ok';
-      estado.textContent = 'Listo: tu mensaje salió. Te respondemos en horario de oficina.';
-      form.reset();
-    } else {
-      throw new Error('HTTP ' + r.status);
-    }
-  } catch (err) {
-    // respaldo: mailto con los datos del formulario
-    var cuerpo = encodeURIComponent(
-      'Nombre: ' + (datos.get('nombre') || '') + '\n' +
-      'Negocio: ' + (datos.get('negocio') || '') + '\n' +
-      'Teléfono: ' + (datos.get('telefono') || '') + '\n' +
-      'Necesita: ' + (datos.get('tema') || '') + '\n\n' +
-      (datos.get('mensaje') || '')
-    );
-    window.location.href = 'mailto:contacto@huastecanetwork.com?subject=' +
-      encodeURIComponent('Contacto web · ' + (datos.get('tema') || '')) + '&body=' + cuerpo;
-    estado.className = 'form-estado';
-    estado.textContent = 'Se abrió tu correo con el mensaje listo: solo envíalo.';
-  }
+  var cuerpo = encodeURIComponent(
+    'Nombre: ' + (datos.get('nombre') || '') + '\n' +
+    'Negocio: ' + (datos.get('negocio') || '') + '\n' +
+    'Teléfono: ' + (datos.get('telefono') || '') + '\n' +
+    'Necesita: ' + (datos.get('tema') || '') + '\n\n' +
+    (datos.get('mensaje') || '')
+  );
+  window.location.href = 'mailto:contacto@huastecanetwork.com?subject=' +
+    encodeURIComponent('Contacto web · ' + (datos.get('tema') || '')) + '&body=' + cuerpo;
+  estado.hidden = false;
 });
 </script>
 
